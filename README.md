@@ -1,77 +1,33 @@
-<div align="right">
+# 迷宫寻路与算法可视化
 
-**[English](README.md)** · [简体中文](README.zh-CN.md)
+我把迷宫游戏和寻路算法放在同一套界面里，用逐步探索和路径回放观察不同算法的行为，也记录实验指标，帮助理解算法选择的取舍。
 
-</div>
+## 从这里开始
 
-# labyrinth-pathfinder
+| 文件或目录 | 内容 |
+| --- | --- |
+| [main.py](main.py) | 应用启动入口 |
+| [algorithms.py](algorithms.py) | 五种寻路算法 |
+| [experiment.py](experiment.py) | 实验运行与结果导出类 |
+| [tests/selfcheck.py](tests/selfcheck.py) | 功能自检脚本 |
+| [screenshots/](screenshots/) | 界面预览 |
+| [docs/毕业设计论文.md](docs/%E6%AF%95%E4%B8%9A%E8%AE%BE%E8%AE%A1%E8%AE%BA%E6%96%87.md) | 设计与实验说明 |
 
-A maze game with five pathfinding algorithms, plus a benchmark that measures them against each other.
+## 使用方法
 
-<sub>Python · Pygame</sub>
+安装 Python 后，在根目录运行：
 
----
-
-## What this is
-
-A playable maze, and next to it the algorithms that solve the same maze — so the difference between them stops being abstraction and becomes something you can watch.
-
-Five algorithms are implemented:
-
-| Algorithm | Character |
-|---|---|
-| BFS | shortest path guaranteed, explores evenly in every direction |
-| DFS | dives deep, finds something fast, rarely the shortest |
-| Dijkstra | shortest path, handles weighted cells |
-| A\* | shortest path, guided toward the goal by a heuristic |
-| Greedy best-first | fast, no guarantee of shortest |
-
-## Why the numbers are in the repo
-
-`benchmark_results.csv` holds measured results, not estimates. The point is that the complexity difference people quote from textbooks has a shape you can actually see:
-
-- BFS and DFS touch a similar number of cells, but arrive at very different path lengths
-- A\* reaches the goal having expanded fewer cells than Dijkstra on the same map
-- Greedy is fastest and sometimes wrong
-
-Running the benchmark yourself overwrites the file — every number was produced by this code, on this machine.
-
-## Layout
-
-```
-algorithms.py         the five search implementations
-maze.py               maze generation and cell topology
-geom.py               coordinate helpers
-player.py             player movement
-enemy.py              patrol behaviour
-hud.py                on-screen display
-states.py             menu / play / pause / result states
-game.py               main loop wiring
-save.py               save and load
-settings.py           constants
-experiment.py         benchmark harness
-benchmark_results.csv measured output
-tests/
-screenshots/
-```
-
-## Running it
-
-```bash
-pip install pygame
+~~~sh
+python -m pip install -r requirements.txt
 python main.py
-```
+~~~
 
-Re-run the benchmark:
+需要检查基础逻辑时运行 python -m tests.selfcheck。experiment.py 提供 ExperimentRunner 类，由应用调用，不是独立实验命令。导出 CSV 会按指定路径写入，已有结果应先备份。
 
-```bash
-python experiment.py
-```
+## 当前状态
 
-## Notes
+这是学习与毕业设计项目。计时、探索节点数和路径长度受迷宫、种子、起终点及机器环境影响，我保留具体实验条件，不把单次结果当作普遍排名。
 
-The game loop and the benchmark share `algorithms.py`, so what the benchmark measures is exactly what the player experiences — not a stripped-down copy written for a paper.
+## 参考与许可
 
-## License
-
-MIT — see [LICENSE](LICENSE).
+许可文件：[LICENSE](LICENSE)。
